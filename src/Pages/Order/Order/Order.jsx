@@ -4,6 +4,15 @@ import { Helmet } from "react-helmet-async";
 import useMenu from "../../../Hooks/useMenu";
 import { useState } from "react";
 import OrderCategory from "../../../component/OrderCategory/OrderCategory";
+import SectionTitle from "../../../component/SectionTitle/SectionTitle";
+
+const categories = [
+  { id: "salad", label: "Salad", emoji: "🥗" },
+  { id: "desserts", label: "Desserts", emoji: "🍰" },
+  { id: "pizza", label: "Pizza", emoji: "🍕" },
+  { id: "soups", label: "Soups", emoji: "🍲" },
+  { id: "drinks", label: "Drinks", emoji: "🥤" },
+];
 
 const Order = () => {
   const [menu] = useMenu();
@@ -28,82 +37,60 @@ const Order = () => {
     foodData = <OrderCategory item={drinksData} />;
   }
 
+  const activeCategory = categories.find((c) => c.id === orderValue);
+
   return (
-    <section>
+    <section className="bg-gradient-to-b from-amber-50/60 via-white to-teal-50/40 min-h-screen">
       <Helmet>
         <title>Continental Table | Order Food</title>
       </Helmet>
 
       <Cover
         bgImage={orderImage}
-        title="Our shop"
-        subTitle="would you like to try any dish"
+        title="Our Shop"
+        subTitle="Would you like to try any dish?"
       />
 
-      <div>
-        <div
-          role="tablist"
-          className="tabs tabs-bordered my-4 max-w-screen-md mx-auto"
-        >
-          <a
-            onClick={() => setOrderValue("salad")}
-            role="tab"
-            className={
-              orderValue === "salad"
-                ? "tab tab-active font-semibold"
-                : "tab font-semibold"
-            }
-          >
-            Salad
-          </a>
-          <a
-            onClick={() => setOrderValue("desserts")}
-            role="tab"
-            className={
-              orderValue === "desserts"
-                ? "tab tab-active font-semibold"
-                : "tab font-semibold"
-            }
-          >
-            Desserts
-          </a>
-          <a
-            onClick={() => setOrderValue("pizza")}
-            role="tab"
-            className={
-              orderValue === "pizza"
-                ? "tab tab-active font-semibold"
-                : "tab font-semibold"
-            }
-          >
-            Pizza
-          </a>
-          <a
-            onClick={() => setOrderValue("soups")}
-            role="tab"
-            className={
-              orderValue === "soups"
-                ? "tab tab-active font-semibold"
-                : "tab font-semibold"
-            }
-          >
-            Soups
-          </a>
-          <a
-            onClick={() => setOrderValue("drinks")}
-            role="tab"
-            className={
-              orderValue === "drinks"
-                ? "tab tab-active font-semibold"
-                : "tab font-semibold"
-            }
-          >
-            Drinks
-          </a>
-        </div>
+      <div className="max-w-screen-xl mx-auto px-4 lg:px-8">
+        <SectionTitle heading="Order Food" subHeading="🛵 Fresh & Fast Delivery" />
+        <p className="text-center text-slate-500 max-w-xl mx-auto -mt-1">
+          Pick a craving below — everything is made fresh and ready in about 15 minutes.
+        </p>
       </div>
 
-      <div>{foodData}</div>
+      {/* Vibrant pill tabs */}
+      <div className="max-w-screen-md mx-auto px-4 mt-10">
+        <div className="flex flex-wrap justify-center gap-2.5 bg-white/80 backdrop-blur border border-orange-100 shadow-lg shadow-orange-100/60 rounded-full p-2.5">
+          {categories.map((cat) => {
+            const isActive = orderValue === cat.id;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => setOrderValue(cat.id)}
+                className={
+                  isActive
+                    ? "inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-rose-500 text-white font-extrabold px-5 py-2.5 rounded-full shadow-lg shadow-orange-500/40 scale-105 transition-all duration-300"
+                    : "inline-flex items-center gap-2 text-slate-600 hover:text-orange-600 hover:bg-orange-50 font-bold px-5 py-2.5 rounded-full transition-all duration-300"
+                }
+              >
+                <span className={isActive ? "scale-110" : ""}>{cat.emoji}</span>
+                {cat.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active category hint */}
+        <p key={orderValue} className="text-center mt-5 text-sm font-bold text-teal-600 animate-pulse">
+          {activeCategory?.emoji} Showing fresh {activeCategory?.label.toLowerCase()} — ready to order!
+        </p>
+      </div>
+
+      <div key={orderValue} className="animate-[fadeIn_.4s_ease-out]">
+        {foodData}
+      </div>
+
+      <style>{`@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }`}</style>
     </section>
   );
 };

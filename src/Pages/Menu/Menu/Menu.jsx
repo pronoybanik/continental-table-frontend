@@ -18,59 +18,64 @@ const Menu = () => {
   const soupsData = menu.filter((data) => data.category === "soup");
 
   return (
-    <section>
+    <section className="bg-gradient-to-b from-amber-50/60 via-white to-teal-50/40 min-h-screen">
       <Helmet>
         <title>Continental Table | Menu</title>
       </Helmet>
 
-      {/* Today offer section start */}
-      <div>
+      {/* Hero + Today's Offer */}
+      <div className="relative">
         <Cover
           bgImage={menuImage}
-          title="Our menu"
-          subTitle="would you like to try a dish"
+          title="Our Menu"
+          subTitle="Would you like to try a dish?"
         />
-        <SectionTitle heading="don't miss" subHeading="to day offer" />
+        <div className="max-w-screen-xl mx-auto px-4 lg:px-8">
+          <SectionTitle heading="Today's Offer" subHeading="🔥 Don't Miss" />
+          <p className="text-center text-slate-500 max-w-xl mx-auto -mt-1 mb-2">
+            Limited-time specials made fresh this morning — bright flavors at happy prices.
+          </p>
+        </div>
         <MenuCategory item={offeredData} bgImage={menuImage} />
       </div>
 
-      {/* Dessert section start */}
+      {/* Dessert section */}
       <div>
         <MenuCategory
           item={dessertData}
           bgImage={dessertImage}
           coverTitle="dessert"
-          coverSubTitle="Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+          coverSubTitle="Sweet endings, made fresh daily"
         />
       </div>
 
-      {/* Salad section start */}
+      {/* Salad section */}
       <div>
         <MenuCategory
           item={saladData}
           bgImage={saladImage}
           coverTitle="salad"
-          coverSubTitle="Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+          coverSubTitle="Crisp, crunchy & full of color"
         />
       </div>
 
-      {/* Pizza section start */}
+      {/* Pizza section */}
       <div>
         <MenuCategory
           item={pizzaData}
           bgImage={pizzaImage}
           coverTitle="pizza"
-          coverSubTitle="Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+          coverSubTitle="Wood-fired, bubbly & bursting with flavor"
         />
       </div>
 
-      {/* Soups section start */}
+      {/* Soups section */}
       <div>
         <MenuCategory
           item={soupsData}
           bgImage={soupsImage}
           coverTitle="soups"
-          coverSubTitle="Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+          coverSubTitle="Warm bowls of comfort"
         />
       </div>
     </section>

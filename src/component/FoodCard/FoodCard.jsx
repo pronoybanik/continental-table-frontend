@@ -54,20 +54,36 @@ const FoodCard = ({ item }) => {
   };
 
   return (
-    <div className="card w-96 bg-base-100 shadow-xl">
-      <figure>
-        <img src={image} alt="Shoes" />
+    <div className="group relative bg-white rounded-3xl shadow-lg shadow-orange-100/60 hover:shadow-2xl hover:shadow-orange-200/70 transition-all duration-500 overflow-hidden hover:-translate-y-2 border border-orange-50">
+      {/* Image with gradient overlay on hover */}
+      <figure className="relative overflow-hidden h-56">
+        <img
+          src={image}
+          alt={name}
+          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        {/* Price badge */}
+        <p className="absolute top-4 right-4 bg-gradient-to-r from-orange-500 to-rose-500 text-white px-4 py-1.5 text-sm font-extrabold rounded-full shadow-lg shadow-orange-500/40 group-hover:scale-110 transition-transform duration-300">
+          ${price}
+        </p>
+        {/* Fresh badge */}
+        <span className="absolute top-4 left-4 bg-white/90 backdrop-blur text-teal-600 px-3 py-1 text-xs font-bold rounded-full shadow-md flex items-center gap-1">
+          <span className="w-1.5 h-1.5 bg-teal-500 rounded-full animate-pulse"></span>
+          Fresh
+        </span>
       </figure>
-      <p className="absolute bg-black text-white px-2 py-1 text-sm right-0 mt-4 mr-4 font-medium rounded-md">
-        ${price}
-      </p>
-      <div className="card-body text-center">
-        <h2 className="text-2xl  font-bold">{name}</h2>
-        <p>{recipe}</p>
-        <div onClick={handleAddProduct} className="card-actions justify-center">
-          <PrimaryButton name="add ot cart" />
+
+      <div className="p-6 text-center">
+        <h2 className="text-2xl font-extrabold text-slate-800 group-hover:text-orange-600 transition-colors duration-300">{name}</h2>
+        <p className="text-slate-500 mt-2 leading-relaxed line-clamp-2">{recipe}</p>
+        <div onClick={handleAddProduct} className="mt-5 flex justify-center">
+          <PrimaryButton name="Add to Cart" />
         </div>
       </div>
+
+      {/* Bottom gradient accent */}
+      <div className="h-1 bg-gradient-to-r from-orange-400 via-rose-400 to-teal-400 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
     </div>
   );
 };

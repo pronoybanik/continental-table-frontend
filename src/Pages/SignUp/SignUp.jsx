@@ -63,174 +63,176 @@ const SignUp = () => {
     });
   };
 
+  const inputClasses =
+    "mt-1.5 w-full rounded-2xl border-2 border-orange-100 bg-orange-50/40 px-4 py-3.5 text-sm text-slate-700 placeholder:text-slate-400 shadow-sm outline-none focus:border-orange-400 focus:bg-white focus:ring-4 focus:ring-orange-100 transition-all duration-300";
+
+  const labelClasses = "block text-sm font-extrabold text-slate-700";
+
   return (
-    <section
-      style={{ backgroundImage: `url(${authImage})` }}
-      className="bg-white lg:h-[800px] lg:mt-20 shadow-2xl"
-    >
-      <div className="lg:grid lg:min-h-screen lg:grid-cols-12">
-        <section className="relative flex h-32 items-end  lg:col-span-5 lg:h-full xl:col-span-6">
-          <img
-            alt=""
-            src={authSiteImage}
-            className="absolute inset-0 h-full w-full object-contain opacity-80"
-          />
-        </section>
+    <section className="relative overflow-hidden bg-gradient-to-br from-amber-50 via-white to-teal-50 pt-10 pb-16 lg:pt-16">
+      {/* Decorative background blobs */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute -top-24 -right-24 w-80 h-80 bg-teal-200/50 rounded-full blur-3xl"></div>
+        <div className="absolute top-1/3 -left-24 w-80 h-80 bg-orange-200/50 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 right-1/3 w-72 h-72 bg-rose-200/40 rounded-full blur-3xl"></div>
+        <img
+          src={authImage}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-[0.07]"
+        />
+      </div>
 
-        <main className="flex items-center justify-center px-8 py-8 sm:px-12 lg:col-span-7 lg:px-16 lg:py-12 xl:col-span-6">
-          <div className="max-w-xl lg:max-w-3xl">
-            <div className="relative -mt-16 block lg:hidden">
-              <a
-                className="inline-flex size-16 items-center justify-center rounded-full bg-white text-blue-600 sm:size-20"
-                href="#"
-              >
-                <span className="sr-only">Home</span>
-                <svg
-                  className="h-8 sm:h-10"
-                  viewBox="0 0 28 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M0.41 10.3847C1.14777 7.4194 2.85643 4.7861 5.2639 2.90424C7.6714 1.02234 10.6393 0 13.695 0C16.7507 0 19.7186 1.02234 22.1261 2.90424C24.5336 4.7861 26.2422 7.4194 26.98 10.3847H25.78C23.7557 10.3549 21.7729 10.9599 20.11 12.1147C20.014 12.1842 19.9138 12.2477 19.81 12.3047H19.67C19.5662 12.2477 19.466 12.1842 19.37 12.1147C17.6924 10.9866 15.7166 10.3841 13.695 10.3841C11.6734 10.3841 9.6976 10.9866 8.02 12.1147C7.924 12.1842 7.8238 12.2477 7.72 12.3047H7.58C7.4762 12.2477 7.376 12.1842 7.28 12.1147C5.6171 10.9599 3.6343 10.3549 1.61 10.3847H0.41ZM23.62 16.6547C24.236 16.175 24.9995 15.924 25.78 15.9447H27.39V12.7347H25.78C24.4052 12.7181 23.0619 13.146 21.95 13.9547C21.3243 14.416 20.5674 14.6649 19.79 14.6649C19.0126 14.6649 18.2557 14.416 17.63 13.9547C16.4899 13.1611 15.1341 12.7356 13.745 12.7356C12.3559 12.7356 11.0001 13.1611 9.86 13.9547C9.2343 14.416 8.4774 14.6649 7.7 14.6649C6.9226 14.6649 6.1657 14.416 5.54 13.9547C4.4144 13.1356 3.0518 12.7072 1.66 12.7347H0V15.9447H1.61C2.39051 15.924 3.154 16.175 3.77 16.6547C4.908 17.4489 6.2623 17.8747 7.65 17.8747C9.0377 17.8747 10.392 17.4489 11.53 16.6547C12.1468 16.1765 12.9097 15.9257 13.69 15.9447C14.4708 15.9223 15.2348 16.1735 15.85 16.6547C16.9901 17.4484 18.3459 17.8738 19.735 17.8738C21.1241 17.8738 22.4799 17.4484 23.62 16.6547ZM23.62 22.3947C24.236 21.915 24.9995 21.664 25.78 21.6847H27.39V18.4747H25.78C24.4052 18.4581 23.0619 18.886 21.95 19.6947C21.3243 20.156 20.5674 20.4049 19.79 20.4049C19.0126 20.4049 18.2557 20.156 17.63 19.6947C16.4899 18.9011 15.1341 18.4757 13.745 18.4757C12.3559 18.4757 11.0001 18.9011 9.86 19.6947C9.2343 20.156 8.4774 20.4049 7.7 20.4049C6.9226 20.4049 6.1657 20.156 5.54 19.6947C4.4144 18.8757 3.0518 18.4472 1.66 18.4747H0V21.6847H1.61C2.39051 21.664 3.154 21.915 3.77 22.3947C4.908 23.1889 6.2623 23.6147 7.65 23.6147C9.0377 23.6147 10.392 23.1889 11.53 22.3947C12.1468 21.9165 12.9097 21.6657 13.69 21.6847C14.4708 21.6623 15.2348 21.9135 15.85 22.3947C16.9901 23.1884 18.3459 23.6138 19.735 23.6138C21.1241 23.6138 22.4799 23.1884 23.62 22.3947Z"
-                    fill="currentColor"
-                  />
-                </svg>
-              </a>
-
-              <h1 className="mt-2 uppercase text-2xl font-bold text-gray-900 sm:text-3xl md:text-4xl">
-                please sinUp 🦑
-              </h1>
-
-              <p className="mt-4 leading-relaxed text-gray-500">
-                Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-                Eligendi nam dolorum aliquam, quibusdam aperiam voluptatum.
+      <div className="relative z-10 max-w-screen-xl mx-auto px-4 lg:px-8">
+        <div className="grid lg:grid-cols-2 gap-10 items-center">
+          {/* Illustration side */}
+          <div className="relative hidden lg:block order-1">
+            <div className="absolute -inset-4 bg-gradient-to-br from-teal-300/40 via-amber-200/40 to-orange-300/40 rounded-[2.5rem] blur-2xl"></div>
+            <div className="relative bg-white/70 backdrop-blur rounded-[2.5rem] border border-white shadow-2xl shadow-teal-200/40 p-8 overflow-hidden">
+              <span className="absolute top-5 right-5 bg-gradient-to-r from-teal-500 to-emerald-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-md rotate-2 z-10">
+                🎉 Join the Table
+              </span>
+              <span className="absolute bottom-5 left-5 bg-white/90 backdrop-blur text-orange-600 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-md z-10 flex items-center gap-1.5">
+                <span>⭐</span> 4.9 Guest Rating
+              </span>
+              <img
+                alt="Delicious continental food illustration"
+                src={authSiteImage}
+                className="relative inset-0 h-[480px] w-full object-contain drop-shadow-xl"
+              />
+              <p className="relative text-center font-extrabold text-xl bg-gradient-to-r from-teal-600 to-orange-600 bg-clip-text text-transparent pb-2">
+                Fresh flavors are just a sign-up away ✨
               </p>
             </div>
-            <div className="mx-auto max-w-lg text-center">
-              <h1 className="text-2xl font-bold sm:text-3xl">sign up</h1>
-            </div>
-            <form
-              onSubmit={handleRegister}
-              action="#"
-              className=" grid grid-cols-6 gap-6"
-            >
-              <div className="col-span-12 ">
-                <label
-                  htmlFor="Name"
-                  className="block text-sm font-medium text-gray-700"
-                >
-                  Name
-                </label>
+          </div>
 
-                <input
-                  type="text"
-                  id="Name"
-                  name="name"
-                  required
-                  className="mt-1 pl-2 w-full rounded-md py-3 border border-gray-200 bg-white text-sm text-gray-700 shadow-sm"
-                />
+          {/* Form card */}
+          <div className="w-full order-2">
+            <div className="relative bg-white/90 backdrop-blur-xl rounded-[2rem] shadow-2xl shadow-orange-200/50 border border-orange-100 px-6 py-10 sm:px-10 overflow-hidden">
+              {/* Gradient top bar */}
+              <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-teal-400 via-orange-400 to-rose-400"></div>
+
+              <div className="mx-auto max-w-lg text-center">
+                <span className="inline-flex w-16 h-16 rounded-3xl bg-gradient-to-br from-teal-400 via-orange-400 to-rose-400 items-center justify-center text-3xl shadow-lg shadow-orange-300/50 -rotate-3">
+                  🎉
+                </span>
+                <h1 className="mt-4 text-4xl font-extrabold bg-gradient-to-r from-orange-600 to-rose-500 bg-clip-text text-transparent tracking-tight">
+                  Join Us!
+                </h1>
+                <p className="mt-2 text-slate-500 font-medium">
+                  Create your account and start tasting the sunshine
+                </p>
               </div>
 
-              <div className="col-span-12 ">
-                <label
-                  htmlFor="Photo URL"
-                  className="block text-sm font-medium text-gray-700"
-                >
-                  photoUrl
-                </label>
-
-                <input
-                  type="url"
-                  id="photoUrl"
-                  name="photoUrl"
-                  required
-                  className="mt-1 pl-2 w-full rounded-md py-3 border border-gray-200 bg-white text-sm text-gray-700 shadow-sm"
-                />
-              </div>
-
-              <div className="col-span-12">
-                <label
-                  htmlFor="Email"
-                  className="block text-sm font-medium text-gray-700"
-                >
-                  Email
-                </label>
-
-                <input
-                  type="email"
-                  id="Email"
-                  name="email"
-                  required
-                  className="mt-1 w-full pl-2 rounded-md border-gray-200 py-3 border bg-white text-sm text-gray-700 shadow-sm"
-                />
-              </div>
-
-              <div className="col-span-12 ">
-                <label
-                  htmlFor="Password"
-                  className="block text-sm font-medium text-gray-700"
-                >
-                  Password
-                </label>
-
-                <input
-                  type="password"
-                  id="Password"
-                  name="password"
-                  required
-                  maxLength="10"
-                  minLength="4"
-                  className="mt-1 border pl-2 py-3 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-sm"
-                />
-              </div>
-
-              <div className="col-span-10">
-                <label htmlFor="MarketingAccept" className="flex gap-4">
+              <form
+                onSubmit={handleRegister}
+                action="#"
+                className="mx-auto mt-8 max-w-md space-y-4"
+              >
+                <div>
+                  <label htmlFor="Name" className={labelClasses}>
+                    👤 Name
+                  </label>
                   <input
-                    type="checkbox"
-                    id="MarketingAccept"
-                    name="marketing_accept"
-                    className="size-5 rounded-md border-gray-200 bg-white shadow-sm"
+                    type="text"
+                    id="Name"
+                    name="name"
+                    required
+                    placeholder="Your full name"
+                    className={inputClasses}
                   />
+                </div>
 
-                  <span className="text-sm text-gray-700">
-                    I want to receive emails about events, product updates and
-                    company announcements.
-                  </span>
-                </label>
+                <div>
+                  <label htmlFor="photoUrl" className={labelClasses}>
+                    🖼️ Photo URL
+                  </label>
+                  <input
+                    type="url"
+                    id="photoUrl"
+                    name="photoUrl"
+                    required
+                    placeholder="https://example.com/photo.jpg"
+                    className={inputClasses}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="Email" className={labelClasses}>
+                    ✉️ Email
+                  </label>
+                  <input
+                    type="email"
+                    id="Email"
+                    name="email"
+                    required
+                    placeholder="you@example.com"
+                    className={inputClasses}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="Password" className={labelClasses}>
+                    🔒 Password
+                  </label>
+                  <input
+                    type="password"
+                    id="Password"
+                    name="password"
+                    required
+                    maxLength="10"
+                    minLength="4"
+                    placeholder="4–10 characters"
+                    className={inputClasses}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="MarketingAccept" className="flex gap-3 items-start cursor-pointer group">
+                    <input
+                      type="checkbox"
+                      id="MarketingAccept"
+                      name="marketing_accept"
+                      className="mt-0.5 size-5 rounded-md accent-orange-500 cursor-pointer"
+                    />
+                    <span className="text-sm text-slate-500 group-hover:text-slate-700 transition-colors">
+                      I want to receive emails about events, product updates and
+                      company announcements.
+                    </span>
+                  </label>
+                </div>
+
+                <button
+                  type="submit"
+                  className="group w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-rose-500 px-5 py-3.5 text-sm font-extrabold uppercase tracking-wide text-white shadow-lg shadow-orange-500/40 hover:shadow-xl hover:shadow-orange-500/50 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300"
+                >
+                  Create Account
+                  <span className="group-hover:translate-x-1 transition-transform duration-300">→</span>
+                </button>
+              </form>
+
+              <div className="text-center mt-6 font-semibold">
+                <p className="text-sm text-slate-500">
+                  Already registered?
+                  <Link to="/login" className="ml-2 font-extrabold bg-gradient-to-r from-teal-600 to-orange-500 bg-clip-text text-transparent hover:opacity-80 transition-opacity underline decoration-teal-300 decoration-2 underline-offset-4">
+                    Go to log in
+                  </Link>
+                </p>
               </div>
-              <br />
 
-              <button
-                type="submit"
-                className={
-                  "inline-block col-span-10 rounded-lg bg-[#D1A054] px-5 py-3 text-sm font-medium text-white  w-full"
-                }
-              >
-                Sign in
-              </button>
-            </form>
-
-            <div className="text-center mt-6 font-semibold">
-              <p className="text-sm text-[#D1A054] ">
-                Already registered?
-                <Link to="/login" className="underline ml-2">
-                  Go to log in
-                </Link>
-              </p>
-            </div>
-
-            <div className="flex flex-col items-center gap-2 mt-4">
-              <p className="text-center font-semibold text-lg">
-                or sign is with
-              </p>
-              <div className="flex gap-14 mt-2 pb-20">
+              <div className="flex flex-col items-center gap-3 mt-7">
+                <div className="flex items-center gap-3 w-full max-w-md">
+                  <span className="h-px flex-1 bg-gradient-to-r from-transparent via-orange-200 to-transparent"></span>
+                  <p className="text-center font-bold text-sm text-slate-400 uppercase tracking-widest">
+                    or sign up with
+                  </p>
+                  <span className="h-px flex-1 bg-gradient-to-r from-transparent via-orange-200 to-transparent"></span>
+                </div>
                 <SocialLogin />
               </div>
             </div>
           </div>
-        </main>
+        </div>
       </div>
     </section>
   );
